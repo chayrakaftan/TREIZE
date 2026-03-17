@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+*.pyc
+__pycache__/
+style_boards/
+generate_*.py
+download_*.py
+*.jpg
+AVATAR*.jpg
+willy_v1.png

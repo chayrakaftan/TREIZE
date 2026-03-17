@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "treize",
+      "runtimeExecutable": "C:/Users/user/AppData/Local/Programs/Python/Python312/python.exe",
+      "runtimeArgs": ["-m", "http.server", "3013", "--directory", "C:/Users/user/Desktop/TREIZE"],
+      "port": 3013
+    }
+  ]
+}

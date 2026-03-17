@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TREIZE</title>
+    <link rel="stylesheet" href="style.css?v=70">
+</head>
+<body>
+
+<!-- ========== HEADER FIXE ========== -->
+<div id="top-header" class="top-header">
+    <div class="header-left">
+        <button class="calendar-btn" id="btn-calendar" onclick="toggleCalendar()">📅</button>
+    </div>
+    <div class="header-right">
+        <div class="hud-item hud-coins-item">
+            <img src="assets/coin_3d.png" class="hud-icon-img" alt="">
+            <span id="hud-coins">500</span>
+            <button class="hud-plus" onclick="showScreen('screen-shop')">+</button>
+        </div>
+        <div class="hud-item hud-dia-item">
+            <img src="assets/diamond_blue.png" class="hud-icon-img hud-dia-img" alt="">
+            <span id="hud-diamonds">0</span>
+            <button class="hud-plus dia-plus" onclick="showScreen('screen-shop')">+</button>
+        </div>
+        <div class="hud-item">
+            <span class="hud-icon">⭐</span>
+            <span id="hud-level">Nv.1</span>
+            <div class="xp-bar"><div id="xp-fill" class="xp-fill" style="width:0%"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== CALENDRIER RECOMPENSES ========== -->
+<div id="calendar-overlay" class="calendar-overlay" onclick="closeCalendar(event)">
+    <div class="calendar-panel">
+        <h2 class="calendar-title">🎁 Récompenses quotidiennes</h2>
+        <div class="calendar-timers" id="daily-panel">
+            <div class="cal-timer-row">
+                <span class="cal-timer-label">🎁 Bonus quotidien</span>
+                <button class="daily-btn" id="btn-daily" onclick="claimDaily()">+150 🪙</button>
+                <span class="daily-timer" id="daily-timer">Disponible !</span>
+            </div>
+            <div class="cal-timer-row">
+                <span class="cal-timer-label">📺 Bonus pub</span>
+                <button class="daily-btn ad-btn" id="btn-ad" onclick="claimAd()">+150 🪙</button>
+                <span class="daily-timer" id="ad-timer">Disponible !</span>
+            </div>
+        </div>
+        <div class="calendar-streak">
+            <span class="streak-label">Connexion : <b id="streak-count">0</b> jour(s) d'affilée 🔥</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <button class="btn btn-ghost" onclick="closeCalendar()">Fermer</button>
+    </div>
+</div>
+
+<!-- ========== MENU PRINCIPAL ========== -->
+<div id="screen-menu" class="screen active">
+    <canvas id="menu-particles" class="menu-particles-canvas"></canvas>
+    <div class="menu-wrap">
+        <div class="menu-avatar-showcase" id="menu-avatar-showcase" onclick="showScreen('screen-skins')">
+            <div class="avatar-glow-ring" id="avatar-glow-ring"></div>
+            <img id="menu-avatar-img" class="menu-avatar-img" src="avatars/default_v2.png" alt="">
+            <div class="avatar-level-badge" id="avatar-level-badge">Nv.1</div>
+        </div>
+        <h1 class="title" style="margin:0">TREIZE</h1>
+        <p class="subtitle">Le jeu de Poker à 13 cartes</p>
+        <div class="menu-btns">
+            <button class="btn btn-premium btn-solo" onclick="startSolo()">
+                <span class="btn-main">SOLO</span>
+                <span class="btn-sub">Contre 3 bots</span>
+            </button>
+            <button class="btn btn-premium btn-multi" onclick="showScreen('screen-lobby')">
+                <span class="btn-main">MULTI</span>
+                <span class="btn-sub">Créer ou rejoindre</span>
+            </button>
+            <div class="menu-row">
+                <button class="btn btn-icon-card" onclick="showScreen('screen-shop')">
+                    <img src="assets/chest_3d.png" class="btn-card-img" alt="">
+                    <span>Boutique</span>
+                </button>
+                <button class="btn btn-icon-card" onclick="showScreen('screen-skins')">
+                    <img src="assets/star_compass.png" class="btn-card-img" alt="">
+                    <span>Skins</span>
+                </button>
+                <button class="btn btn-icon-card" onclick="showScreen('screen-trophies')">
+                    <img src="assets/trophy_gold_big.png" class="btn-card-img" alt="">
+                    <span>Trophées</span>
+                </button>
+                <button class="btn btn-icon-card" onclick="showScreen('screen-rules')">
+                    <img src="assets/shield_3d.png" class="btn-card-img" alt="">
+                    <span>Règles</span>
+                </button>
+            </div>
+        </div>
+        <div class="stats-line" id="stats-line"></div>
+    </div>
+</div>
+
+<!-- ========== BOUTIQUE ========== -->
+<div id="screen-shop" class="screen">
+    <div class="panel">
+        <div class="panel-header-icon"><img src="assets/chest_3d.png" class="panel-icon-img" alt=""></div>
+        <h2>Boutique</h2>
+        <p class="panel-sub">Skins exclusifs & pièces</p>
+        <div class="shop-grid" id="shop-grid"></div>
+        <button class="btn btn-ghost" onclick="showScreen('screen-menu')">Retour</button>
+    </div>
+</div>
+
+<!-- ========== SKINS ========== -->
+<div id="screen-skins" class="screen">
+    <div class="panel">
+        <h2>Skins</h2>
+        <div class="skin-tabs">
+            <button class="skin-tab active" onclick="showSkinTab('tables',event)">Tables</button>
+            <button class="skin-tab" onclick="showSkinTab('avatars',event)">Avatars</button>
+        </div>
+        <div id="skins-list" class="skins-grid"></div>
+        <button class="btn btn-ghost" onclick="showScreen('screen-menu')">Retour</button>
+    </div>
+</div>
+
+<!-- ========== TROPHEES ========== -->
+<div id="screen-trophies" class="screen">
+    <div class="panel trophies-panel">
+        <div class="panel-header-icon"><img src="assets/trophy_gold_big.png" class="panel-icon-img" alt=""></div>
+        <h2>Trophées</h2>
+        <p class="panel-sub">Accomplissez des défis pour des récompenses</p>
+        <div class="trophies-grid" id="trophies-grid"></div>
+        <button class="btn btn-ghost" onclick="showScreen('screen-menu')">Retour</button>
+    </div>
+</div>
+
+<!-- ========== REGLES ========== -->
+<div id="screen-rules" class="screen">
+    <div class="panel rules-panel">
+        <h2>Règles</h2>
+        <div class="rules-body">
+            <h3>But</h3><p>Vider sa main en premier.</p>
+            <h3>Cartes</h3><p>3 &lt; 4 &lt; ... &lt; R &lt; A &lt; 2 | ♠ &lt; ♣ &lt; ♦ &lt; ♥</p>
+            <h3>Combinaisons</h3>
+            <ul>
+                <li><b>Simple</b> – 1 carte</li>
+                <li><b>Paire</b> – 2 même valeur</li>
+                <li><b>Brelan</b> – 3 même valeur</li>
+                <li><b>Suite</b> – 5+ consécutives</li>
+                <li><b>Couleur</b> – 5 même couleur (bat Suite)</li>
+                <li><b>Full</b> – Brelan + Paire (bat Couleur)</li>
+                <li><b>Carré</b> – 4 même valeur (BOMBE)</li>
+                <li><b>Quinte Flush</b> – Suite 5 même couleur (BOMBE)</li>
+            </ul>
+            <h3>Tour</h3><p>3♠ commence. Jouer plus fort ou passer. Tous passent → relance.</p>
+            <h3>Mises</h3><p>Mise par carte. Chaque joueur doit la différence de cartes aux autres. 10+ cartes = x2, 13 cartes = x3.</p>
+        </div>
+        <button class="btn btn-ghost" onclick="showScreen('screen-menu')">Retour</button>
+    </div>
+</div>
+
+<!-- ========== LOBBY MULTI ========== -->
+<div id="screen-lobby" class="screen">
+    <div class="panel lobby-panel">
+        <h2>Multijoueur</h2>
+        <div class="lobby-actions">
+            <button class="btn btn-gold" onclick="showScreen('screen-create-room')">Créer une session</button>
+            <div class="lobby-separator">ou rejoindre</div>
+        </div>
+        <div class="room-list" id="room-list">
+            <div class="room-empty">Aucune session disponible</div>
+        </div>
+        <div class="join-private">
+            <input type="text" id="private-pwd" class="input" placeholder="Mot de passe session privée...">
+        </div>
+        <button class="btn btn-ghost" onclick="showScreen('screen-menu')">Retour</button>
+    </div>
+</div>
+
+<!-- ========== CREER SESSION ========== -->
+<div id="screen-create-room" class="screen">
+    <div class="panel">
+        <h2>Créer une session</h2>
+        <div class="form-group">
+            <label>Nom de la room</label>
+            <input type="text" id="room-name" class="input" placeholder="Ma partie..." maxlength="20">
+        </div>
+        <div class="form-group">
+            <label>Mot de passe <span class="optional">(facultatif)</span></label>
+            <input type="password" id="room-pwd" class="input" placeholder="Laisser vide = public">
+        </div>
+        <div class="form-group">
+            <label>💎 Mise en diamants par joueur</label>
+            <div class="bet-row" id="create-bet-row"></div>
+            <div style="color:#556;font-size:.8rem;margin-top:4px">Vous avez <span id="create-dia-count" style="color:#4fc3f7">0</span> 💎</div>
+        </div>
+        <div class="menu-btns">
+            <button class="btn btn-gold" onclick="createRoom()">Créer</button>
+            <button class="btn btn-ghost" onclick="showScreen('screen-lobby')">Retour</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== SALLE D'ATTENTE ========== -->
+<div id="screen-room" class="screen">
+    <div class="panel room-panel">
+        <h2 id="room-title">Salon</h2>
+        <div class="room-players" id="room-players"></div>
+        <div class="room-info">
+            <span>Mise : <b id="room-bet">100</b> 💎</span>
+            <span id="room-status">En attente...</span>
+        </div>
+        <div class="menu-btns">
+            <button class="btn btn-gold" id="btn-room-start" onclick="requestStartGame()" style="display:none">Lancer</button>
+            <button class="btn btn-ghost" onclick="leaveRoom()">Quitter</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MISE (SOLO) ========== -->
+<div id="screen-bet" class="screen">
+    <div class="panel">
+        <h2>🪙 Mise par Carte</h2>
+        <p class="panel-sub">Chaque carte restante coûte la mise<br>10+ cartes = x2 · 13 cartes = x3 !</p>
+        <div class="bet-btn-wrap">
+            <span id="bet-slider-val" class="bet-slider-current">1 🪙/carte</span>
+            <div class="bet-level-grid" id="bet-slider-ticks"></div>
+        </div>
+        <div id="bet-lock-msg" class="bet-lock-msg"></div>
+        <div class="pot-info">
+            Mise/carte : <span id="solo-pot">1</span> 🪙
+        </div>
+        <div class="menu-btns">
+            <button class="btn btn-gold" onclick="launchSoloGame()">Jouer</button>
+            <button class="btn btn-ghost" onclick="showScreen('screen-menu')">Retour</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== JEU ========== -->
+<div id="screen-game" class="screen">
+    <div class="table-felt"></div>
+
+    <div class="game-hud">
+        <button class="ghud-quit" onclick="confirmQuitGame()">✕</button>
+        <span class="ghud-pot" id="ghud-pot">Pot: 0</span>
+        <span class="ghud-coins"><img src="assets/coin_3d.png" class="ghud-coin-icon" alt=""> <span id="ghud-coins">0</span></span>
+    </div>
+
+    <div class="player-zone pz-top" id="pz-north">
+        <div class="pz-info"><div class="pz-avatar" id="pa-north"></div><span class="pz-name" id="pn-north">Nord</span><span class="pz-count" id="pc-north">13</span></div>
+        <div class="pz-hand" id="hand-north"></div>
+    </div>
+
+    <div class="player-zone pz-left" id="pz-west">
+        <div class="pz-info"><div class="pz-avatar" id="pa-west"></div><span class="pz-name" id="pn-west">Ouest</span><span class="pz-count" id="pc-west">13</span></div>
+        <div class="pz-hand pz-vert" id="hand-west"></div>
+    </div>
+
+    <div class="center-zone">
+        <div class="played-area" id="played-area"></div>
+        <div id="game-msg" class="game-msg"></div>
+        <div id="combo-msg" class="combo-msg"></div>
+    </div>
+
+    <div class="player-zone pz-right" id="pz-east">
+        <div class="pz-info"><div class="pz-avatar" id="pa-east"></div><span class="pz-name" id="pn-east">Est</span><span class="pz-count" id="pc-east">13</span></div>
+        <div class="pz-hand pz-vert" id="hand-east"></div>
+    </div>
+
+    <div class="player-zone pz-bottom" id="pz-south">
+        <div class="pz-info"><div class="pz-avatar" id="pa-south"></div><span class="pz-name" id="pn-south">Vous</span><span class="pz-count" id="pc-south">13</span></div>
+        <div class="pz-hand pz-player" id="hand-south"></div>
+        <div class="hand-controls">
+            <div class="sort-btns" id="sort-btns">
+                <button class="sort-btn active" onclick="sortByValue()" title="Tri par valeur">123</button>
+            </div>
+            <div class="actions" id="actions">
+                <button class="btn btn-play" id="btn-play" disabled onclick="humanPlay()">Jouer</button>
+                <button class="btn btn-pass-action" id="btn-pass" onclick="humanPass()">Passer</button>
+            </div>
+            <div class="combo-hints" id="combo-hints"></div>
+            <button class="emote-toggle" onclick="toggleEmoteBar()" title="Emotes">😊</button>
+        </div>
+        <div class="emote-bar" id="emote-bar"></div>
+    </div>
+</div>
+
+<!-- ========== FIN DE PARTIE ========== -->
+<div id="screen-end" class="screen">
+    <div class="panel end-panel">
+        <div class="end-avatar-wrap" id="end-avatar-wrap"></div>
+        <h2 id="end-title">Résultat</h2>
+        <div id="end-rewards" class="end-rewards"></div>
+        <div id="end-rankings" class="end-rankings"></div>
+        <div class="menu-btns">
+            <button class="btn btn-gold" id="btn-end-replay" onclick="replayGame()">Rejouer</button>
+            <button class="btn btn-ghost" onclick="S.lastWinner=null;showScreen('screen-menu');updateHUD()">Menu</button>
+        </div>
+    </div>
+</div>
+
+<script src="avatars.js"></script>
+<script src="game.js?v=70"></script>
+</body>
+</html>
