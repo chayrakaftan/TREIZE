@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "updatedAt": "2026-05-19T00:00:00Z",
+  "updatedBy": "claude-code/local",
+  "owner": "ChayraKaftan",
+  "projects": [
+    {
+      "id": "agents-hub",
+      "name": "Agents Hub",
+      "description": "Interface 3D : projets + agents, scoring 0-100% achèvement/optimisation, lisible par toute session Claude.",
+      "status": "in_progress",
+      "completion": 85,
+      "optimization": 70,
+      "score": 78,
+      "rationale": "Interface 3D + manifeste + protocole en place. Reste : test navigateur, hébergement, remplir les vrais projets.",
+      "todo": ["Décrire ChayraKaftan/ChayraStore/Ocalor", "Tester le rendu 3D", "Brancher le protocole dans les autres sessions"],
+      "tags": ["dashboard", "3d", "meta"],
+      "repo": null,
+      "createdAt": "2026-05-19T00:00:00Z",
+      "updatedAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "treize",
+      "name": "TREIZE",
+      "description": "Jeu de cartes Big 2. Solo vs bots + multi WebSocket, boutique, skins, XP. Frontend HTML/JS, backend Python.",
+      "status": "in_progress",
+      "completion": 72,
+      "optimization": 48,
+      "score": 62,
+      "rationale": "Gameplay complet (solo IA, multi, économie, skins, XP). Mais : aucune persistance serveur, aucun test, anti-triche faible, except: nus, pas de reconnexion WS, chemins Windows codés en dur.",
+      "todo": ["Persistance serveur (DB)", "Valider coins/diamants côté serveur", "Reconnexion WebSocket", "Vraie gestion d'erreurs", "Tests automatisés", "Config de déploiement portable", "QA mobile"],
+      "tags": ["jeu", "websocket", "python"],
+      "repo": "chayrakaftan/treize",
+      "createdAt": "2026-05-01T00:00:00Z",
+      "updatedAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "chayrakaftan",
+      "name": "ChayraKaftan",
+      "description": "À documenter — décris le scope et je le scorerai.",
+      "status": "unknown",
+      "completion": 0,
+      "optimization": 0,
+      "score": 0,
+      "rationale": "Référencé par l'agent ChayraKaftan, pas encore décrit.",
+      "todo": ["Décrire le projet"],
+      "tags": [],
+      "repo": null,
+      "createdAt": "2026-05-19T00:00:00Z",
+      "updatedAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "chayrastore",
+      "name": "ChayraStore",
+      "description": "À documenter — e-commerce ? Décris le scope.",
+      "status": "unknown",
+      "completion": 0,
+      "optimization": 0,
+      "score": 0,
+      "rationale": "Référencé par l'agent ChayraStore, pas encore décrit.",
+      "todo": ["Décrire le projet"],
+      "tags": [],
+      "repo": null,
+      "createdAt": "2026-05-19T00:00:00Z",
+      "updatedAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "ocalor",
+      "name": "Ocalor",
+      "description": "À documenter — décris le scope.",
+      "status": "unknown",
+      "completion": 0,
+      "optimization": 0,
+      "score": 0,
+      "rationale": "Référencé par l'agent Ocalor, pas encore décrit.",
+      "todo": ["Décrire le projet"],
+      "tags": [],
+      "repo": null,
+      "createdAt": "2026-05-19T00:00:00Z",
+      "updatedAt": "2026-05-19T00:00:00Z"
+    }
+  ],
+  "agents": [
+    { "id": "chayrabot", "name": "Chayrabot", "role": "Orchestrateur principal", "emoji": "🌟", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null },
+    { "id": "agent-chayrakaftan", "name": "Agent ChayraKaftan", "role": "Projet ChayraKaftan", "emoji": "🧢", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null },
+    { "id": "agent-gmail", "name": "Agent Gmail", "role": "Gestion email", "emoji": "📧", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null },
+    { "id": "agent-analyse", "name": "Agent Analyse", "role": "Analyse & recherche", "emoji": "🔍", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null },
+    { "id": "agent-design", "name": "Agent Design", "role": "Design & UI", "emoji": "🎨", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null },
+    { "id": "agent-chayrastore", "name": "Agent ChayraStore", "role": "E-commerce", "emoji": "🛒", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null },
+    { "id": "agent-ocalor", "name": "Agent Ocalor", "role": "Projet Ocalor", "emoji": "🔥", "status": "idle", "currentTask": null, "currentProject": null, "sessionType": null, "lastActiveAt": null }
+  ],
+  "activity": [
+    { "ts": "2026-05-19T00:00:00Z", "agent": "agent-chayrakaftan", "project": "agents-hub", "action": "started", "note": "Création de l'interface 3D" }
+  ]
+}

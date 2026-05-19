@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Agents Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+
+<header class="hud-top glass">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <h1>Agents <b>Hub</b></h1>
+  </div>
+  <div class="hud-controls">
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">Tous</button>
+      <button class="chip" data-filter="unfinished">Non terminés</button>
+      <button class="chip" data-filter="in_progress">En cours</button>
+      <button class="chip" data-filter="done">Terminés</button>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Rechercher un projet…" autocomplete="off">
+  </div>
+  <div class="hud-meta">
+    <span class="dot" id="poll-dot" title="Rafraîchissement auto (3 s)"></span>
+    <span id="updated-ago">—</span>
+  </div>
+</header>
+
+<aside class="drawer glass" id="drawer">
+  <button class="drawer-toggle" id="drawer-toggle" aria-label="Replier">›</button>
+  <div class="drawer-inner">
+    <h2>Agents</h2>
+    <div id="agents-list" class="agents-list"></div>
+
+    <h2 class="mt">Activité</h2>
+    <div id="activity-feed" class="activity-feed"></div>
+
+    <h2 class="mt">Légende</h2>
+    <ul class="legend">
+      <li><i class="sw" style="--c:#2ad4ff"></i> En cours (teinte = avancement)</li>
+      <li><i class="sw" style="--c:#3ddf7a"></i> Terminé</li>
+      <li><i class="sw" style="--c:#ffae42"></i> En pause</li>
+      <li><i class="sw" style="--c:#5b6275"></i> À documenter</li>
+    </ul>
+  </div>
+</aside>
+
+<section class="detail glass" id="detail" aria-hidden="true">
+  <button class="detail-close" id="detail-close" aria-label="Fermer">✕</button>
+  <h2 id="d-name">—</h2>
+  <p id="d-desc" class="d-desc"></p>
+  <div class="bars">
+    <div class="bar"><label>Achèvement <b id="d-comp-v">0%</b></label><div class="track"><span id="d-comp" class="fill comp"></span></div></div>
+    <div class="bar"><label>Optimisation <b id="d-opt-v">0%</b></label><div class="track"><span id="d-opt" class="fill opt"></span></div></div>
+    <div class="bar"><label>Score global <b id="d-score-v">0%</b></label><div class="track"><span id="d-score" class="fill score"></span></div></div>
+  </div>
+  <div class="d-block">
+    <h3>Jugement</h3>
+    <p id="d-rationale" class="d-rationale"></p>
+  </div>
+  <div class="d-block">
+    <h3>Reste à faire</h3>
+    <ul id="d-todo" class="d-todo"></ul>
+  </div>
+  <div class="d-foot"><span id="d-updated"></span></div>
+</section>
+
+<div id="tooltip" class="tooltip"></div>
+
+<div id="loader" class="loader">
+  <div class="loader-orb"></div>
+  <p>Initialisation du cosmos…</p>
+  <small id="loader-err"></small>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
